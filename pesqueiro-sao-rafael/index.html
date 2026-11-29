@@ -489,8 +489,7 @@
   let comecou = false;
   function comecar(){ if (comecou) return; comecou = true;
     document.getElementById('intro').classList.add('sai'); document.body.classList.add('pronto'); contar(); }
-  addEventListener('load', () => setTimeout(comecar, calmo ? 0 : 650));
-  setTimeout(comecar, 2500);
+  setTimeout(comecar, calmo ? 0 : 900);
 
   // números contando
   function contar(){ document.querySelectorAll('[data-conta]').forEach(el => {
