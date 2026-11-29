@@ -241,6 +241,9 @@
   .ic.ouro svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .info-item:hover .ic.ouro{box-shadow:0 0 18px rgba(217,184,120,.3)}
   .tabela h3{gap:14px}
+  .card-img .tenda{width:110px;height:110px;fill:none;stroke:var(--ouro-2);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 22px rgba(217,184,120,.45));position:relative;z-index:1;animation:respira 4s ease-in-out infinite}
+  .card-img:has(.tenda){background:radial-gradient(80% 70% at 50% 35%,#24563e 0%,#10261b 75%)}
   .tabela h3 .ic{width:52px;height:52px;border-radius:14px;border-color:rgba(217,184,120,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
   @media(prefers-reduced-motion:reduce){.hero .wrap>*{opacity:1!important;filter:none!important;transform:none!important}.reveal{filter:none}}
@@ -328,7 +331,7 @@
       <div class="card-body"><h3>Pesca esportiva</h3><p>Lagos bem cuidados com pintados, pirararas, tambaquis e muito mais. Emoção em cada fisgada.</p><span class="pill">● Todos os dias</span></div>
     </article>
     <article class="card reveal">
-      <div class="card-img">⛺<img src="fotos/camping.jpg" alt="Área de camping" onerror="this.remove()"></div>
+      <div class="card-img"><svg class="tenda" viewBox="0 0 24 24"><path d="M3 20 12 4l9 16"/><path d="M8.5 20 12 13.5l3.5 6.5"/><path d="M1.5 20h21"/><path d="M17.5 5.5h.01M20 8h.01M6 6.5h.01"/></svg><img src="fotos/camping.jpg" alt="Área de camping" onerror="this.remove()"></div>
       <div class="card-body"><h3>Camping</h3><p>Monte sua barraca e passe a noite pescando sob as estrelas, em meio à natureza.</p><span class="pill">● Todos os dias</span></div>
     </article>
     <article class="card reveal">
@@ -354,7 +357,7 @@
       <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20saber%20os%20valores%20da%20pesca%20%F0%9F%8E%A3" target="_blank" rel="noopener">Quero pescar</a>
     </div>
     <div class="tabela reveal">
-      <h3><span class="ic"><img src="fotos/link-camping.jpg" alt=""></span>Camping</h3>
+      <h3><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16"/><path d="M8.5 20 12 13.5l3.5 6.5"/><path d="M1.5 20h21"/></svg><img src="fotos/link-camping.jpg" alt="" onerror="this.remove()"></span>Camping</h3>
       <p class="desc">Todos os dias · à beira do lago</p>
       <div class="preco"><span>Diária por pessoa</span><b>Consultar</b></div>
       <div class="preco"><span>Pesca noturna</span><b>Consultar</b></div>
