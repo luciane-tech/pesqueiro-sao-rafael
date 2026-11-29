@@ -236,6 +236,13 @@
   .lightbox img{width:min(88vw,560px);max-height:86vh;object-fit:contain;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.9);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
   .lightbox.on img{transform:none}
 
+  /* ícones dourados desenhados e miniaturas nas tabelas */
+  .ic.ouro{background:linear-gradient(145deg,rgba(217,184,120,.18),rgba(217,184,120,.04));border-color:rgba(217,184,120,.35);color:var(--ouro-2)}
+  .ic.ouro svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .info-item:hover .ic.ouro{box-shadow:0 0 18px rgba(217,184,120,.3)}
+  .tabela h3{gap:14px}
+  .tabela h3 .ic{width:52px;height:52px;border-radius:14px;border-color:rgba(217,184,120,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+
   @media(prefers-reduced-motion:reduce){.hero .wrap>*{opacity:1!important;filter:none!important;transform:none!important}.reveal{filter:none}}
 </style>
 </head>
@@ -339,7 +346,7 @@
   </div>
   <div class="wrap valores-grid">
     <div class="tabela reveal">
-      <h3>🎣 Pesca esportiva</h3>
+      <h3><span class="ic"><img src="fotos/link-pesca.jpg" alt=""></span>Pesca esportiva</h3>
       <p class="desc">Todos os dias · traga seu equipamento</p>
       <div class="preco"><span>Dia inteiro</span><b>Consultar</b></div>
       <div class="preco"><span>Meio período</span><b>Consultar</b></div>
@@ -347,7 +354,7 @@
       <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20saber%20os%20valores%20da%20pesca%20%F0%9F%8E%A3" target="_blank" rel="noopener">Quero pescar</a>
     </div>
     <div class="tabela reveal">
-      <h3>⛺ Camping</h3>
+      <h3><span class="ic"><img src="fotos/link-camping.jpg" alt=""></span>Camping</h3>
       <p class="desc">Todos os dias · à beira do lago</p>
       <div class="preco"><span>Diária por pessoa</span><b>Consultar</b></div>
       <div class="preco"><span>Pesca noturna</span><b>Consultar</b></div>
@@ -396,10 +403,10 @@
   </div>
   <div class="wrap info-grid">
     <div class="info-box reveal">
-      <div class="info-item"><span class="ic">📍</span><div><b>Endereço</b><span>Linha Nova União, Guatambu - SC · CEP 89817-000</span></div></div>
-      <div class="info-item"><span class="ic">🕒</span><div><b>Funcionamento</b><span>Pesca e camping de segunda a segunda</span></div></div>
-      <div class="info-item"><span class="ic">💬</span><div><b>Reservas e dúvidas</b><span>(49) 98835-0770 — WhatsApp</span></div></div>
-      <div class="info-item"><span class="ic">🚗</span><div><b>Acesso</b><span>Pertinho de Chapecó. Toque abaixo para traçar a rota.</span></div></div>
+      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Endereço</b><span>Linha Nova União, Guatambu - SC · CEP 89817-000</span></div></div>
+      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><div><b>Funcionamento</b><span>Pesca e camping de segunda a segunda</span></div></div>
+      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span><div><b>Reservas e dúvidas</b><span>(49) 98835-0770 — WhatsApp</span></div></div>
+      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg></span><div><b>Acesso</b><span>Pertinho de Chapecó. Toque abaixo para traçar a rota.</span></div></div>
       <a class="btn btn-ouro" style="margin-top:14px;width:100%;justify-content:center" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
     </div>
     <div class="mapa reveal">
@@ -427,7 +434,7 @@
   <div class="wrap">
     <div class="cta-box reveal">
       <span class="eyebrow">Reservas abertas</span>
-      <h2>Bora pescar? 🎣</h2>
+      <h2>Bora <em style="font-style:italic;color:var(--ouro-2)">pescar?</em></h2>
       <p>Garanta seu lugar no Pesqueiro São Rafael. Atendimento rápido pelo WhatsApp.</p>
       <a class="btn btn-wpp" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener">Fazer minha reserva</a>
     </div>
