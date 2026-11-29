@@ -9,137 +9,229 @@
 <meta property="og:description" content="Pesca esportiva e camping de segunda a segunda em Guatambu-SC.">
 <meta property="og:image" content="https://pesqueiro-sao-rafael.vercel.app/bio/fotos/capa.jpg">
 <meta property="og:url" content="https://pesqueiro-sao-rafael.vercel.app/bio/">
-<meta name="theme-color" content="#0b3d2c">
+<meta name="theme-color" content="#0e1813">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--verde:#0b3d2c;--verde-2:#14684a;--ouro:#f2b705;--ouro-2:#ffd34d}
+  :root{
+    --bg:#0e1813; --card:rgba(255,255,255,.045); --borda:rgba(255,255,255,.09);
+    --ouro:#d9b878; --ouro-2:#f1dcae; --verde:#22c55e; --texto:#eef2ef; --suave:#9aaba2;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,system-ui,sans-serif;color:#fff;min-height:100svh;-webkit-font-smoothing:antialiased;
-    background:#082a1f;overflow-x:hidden}
+  html{background:var(--bg)}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--texto);min-height:100svh;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(70% 40% at 50% 0%,#1a3326 0%,transparent 70%),var(--bg);overflow-x:hidden}
   a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-  /* fundo */
-  .fundo{position:fixed;inset:0;z-index:-1;
-    background:radial-gradient(90% 50% at 50% 0%,#1f8a5f 0%,transparent 70%),
-               radial-gradient(60% 40% at 100% 100%,rgba(242,183,5,.18) 0%,transparent 70%),
-               linear-gradient(180deg,#0b3d2c,#061f17)}
-  .fundo img{position:absolute;inset:0;width:100%;height:42%;object-fit:cover;opacity:.45;
-    -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+  #particulas{position:fixed;inset:0;z-index:0;pointer-events:none}
+  main{position:relative;z-index:1;width:min(440px,100%);margin:0 auto;padding-bottom:36px}
 
-  main{width:min(460px,100%);margin:0 auto;padding:48px 20px 40px;display:flex;flex-direction:column;align-items:center}
-
-  /* perfil */
-  .avatar{width:112px;height:112px;border-radius:50%;background:#fff;border:4px solid var(--ouro);
-    box-shadow:0 0 0 6px rgba(242,183,5,.18),0 16px 40px rgba(0,0,0,.4);display:grid;place-items:center;overflow:hidden;font-size:3rem}
+  /* capa */
+  .capa{height:190px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#2c6b4c,#173b2b 60%,#0e1813)}
+  .capa img{width:100%;height:100%;object-fit:cover}
+  .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg) 100%)}
+  .perfil{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;margin-top:-58px;position:relative;z-index:2}
+  .avatar{width:104px;height:104px;border-radius:50%;padding:4px;
+    background:conic-gradient(from 200deg,var(--ouro-2),var(--ouro),#8c6d34,var(--ouro-2));box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .avatar div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:2.6rem;border:3px solid var(--bg)}
   .avatar img{width:100%;height:100%;object-fit:cover}
-  h1{font-family:"Bricolage Grotesque",sans-serif;font-size:1.75rem;letter-spacing:-.02em;margin-top:16px;text-align:center}
-  .arroba{opacity:.7;font-size:.92rem}
-  .bio{text-align:center;margin-top:10px;font-size:.98rem;opacity:.9;line-height:1.5}
-  .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.84rem}
-  .status i{width:8px;height:8px;border-radius:50%;background:#3ee08a;box-shadow:0 0 0 4px rgba(62,224,138,.25);animation:pisca 2s infinite}
-  @keyframes pisca{50%{opacity:.4}}
-
-  /* redes */
-  .redes{display:flex;gap:12px;margin-top:18px}
-  .redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:.2s}
-  .redes a:hover{background:var(--ouro);color:var(--verde)}
+  .eyebrow{margin-top:16px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+  h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:2.15rem;line-height:1.1;margin-top:6px;letter-spacing:.01em}
+  .prova{margin-top:6px;font-size:.82rem;color:var(--suave)}
+  .prova b{color:var(--texto)}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--borda);font-size:.76rem;font-weight:600}
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:pisca 2s infinite}
+  @keyframes pisca{50%{opacity:.35}}
 
   /* links */
-  .links{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:28px}
-  .link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;font-weight:600;
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);
-    transition:transform .2s,background .2s;opacity:0;animation:sobe .5s forwards}
-  .link:hover{transform:scale(1.02);background:rgba(255,255,255,.14)}
-  .link:active{transform:scale(.98)}
-  .link .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;flex-shrink:0;background:rgba(255,255,255,.12);
-    position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-  .link .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .link.destaque .ic{border:2px solid rgba(11,61,44,.25)}
-  .link span{flex:1}
-  .link small{display:block;font-weight:400;opacity:.7;font-size:.8rem;margin-top:2px}
-  .link .seta{opacity:.5;font-size:1.2rem}
-  .link.destaque{background:linear-gradient(135deg,var(--ouro-2),var(--ouro));color:var(--verde);border:0;
-    box-shadow:0 12px 30px rgba(242,183,5,.35)}
-  .link.destaque .ic{background:rgba(11,61,44,.12)}
-  .link.destaque small{opacity:.8}
-  .link.wpp .ic{background:#25d366}
-  @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .links{display:flex;flex-direction:column;gap:10px;padding:22px 18px 0}
+  .item{border-radius:16px;background:var(--card);border:1px solid var(--borda);backdrop-filter:blur(6px);
+    opacity:0;transform:translateY(12px);animation:entra .55s forwards;transition:border-color .2s,background .2s}
+  .item:hover{border-color:rgba(217,184,120,.4);background:rgba(255,255,255,.07)}
+  @keyframes entra{to{opacity:1;transform:none}}
+  .linha{width:100%;display:flex;align-items:center;gap:13px;padding:12px 14px;text-align:left}
+  .ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;font-size:1.15rem;
+    background:rgba(0,0,0,.28);border:1px solid var(--borda);position:relative;overflow:hidden}
+  .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .txt{flex:1;min-width:0}
+  .txt b{display:block;font-size:.95rem;font-weight:600}
+  .txt small{display:block;font-size:.76rem;color:var(--suave);margin-top:1px}
+  .seta{color:var(--suave);font-size:1rem;transition:transform .25s}
 
-  /* avisos */
-  .avisos{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-  .aviso{padding:14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);font-size:.85rem}
-  .aviso b{display:block;font-size:.95rem;margin-bottom:2px}
-  .aviso.off b{color:var(--ouro-2)}
+  /* destaque whatsapp */
+  .item.wpp{background:linear-gradient(135deg,#1fae55,#22c55e 55%,#3ddc7a);border:0;position:relative;overflow:hidden;
+    box-shadow:0 10px 30px rgba(34,197,94,.28)}
+  .item.wpp .ic{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25)}
+  .item.wpp .txt small,.item.wpp .seta{color:rgba(255,255,255,.85)}
+  .item.wpp::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:brilho 3.2s infinite}
+  @keyframes brilho{0%{left:-80%}60%,100%{left:130%}}
 
-  /* fotos */
-  .titulo-sec{width:100%;margin-top:30px;font-family:"Bricolage Grotesque";font-size:1.1rem;display:flex;justify-content:space-between;align-items:baseline}
-  .titulo-sec a{font-family:Inter;font-size:.82rem;opacity:.7}
-  .fotos{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .fotos div{aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1f8a5f,#0e4a35);display:grid;place-items:center;font-size:1.8rem;position:relative}
-  .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* sanfona */
+  .painel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .painel>div{overflow:hidden}
+  .item.aberto .painel{grid-template-rows:1fr}
+  .item.aberto .seta{transform:rotate(180deg);color:var(--ouro)}
+  .conteudo{padding:2px 14px 14px}
+  .preco{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--borda);font-size:.86rem}
+  .preco span{color:var(--suave)}
+  .preco b{color:var(--ouro-2);font-weight:600}
+  .nota{font-size:.78rem;color:var(--suave);margin:10px 0 12px;line-height:1.5}
+  .btn-ouro{display:block;text-align:center;padding:12px;border-radius:12px;font-weight:600;font-size:.9rem;color:#2a1f08;
+    background:linear-gradient(135deg,var(--ouro-2),var(--ouro));box-shadow:0 6px 18px rgba(217,184,120,.25)}
 
-  footer{margin-top:34px;text-align:center;font-size:.8rem;opacity:.55;line-height:1.6}
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:22px 18px 0}
+  .chips span{padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:600;background:var(--card);border:1px solid var(--borda)}
+
+  /* carrossel */
+  .carrossel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 18px 4px;scrollbar-width:none}
+  .carrossel::-webkit-scrollbar{display:none}
+  .carrossel figure{flex:0 0 46%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;scroll-snap-align:center;position:relative;
+    border:1px solid var(--borda);background:linear-gradient(150deg,#2c6b4c,#13301f);display:grid;place-items:center;font-size:2rem}
+  .carrossel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  footer{text-align:center;padding:24px 18px 0;font-size:.74rem;color:var(--suave);line-height:1.7}
+  footer a{color:var(--ouro)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.item{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="fundo"><img src="fotos/capa.jpg" alt="" onerror="this.remove()"></div>
+<canvas id="particulas" aria-hidden="true"></canvas>
 
 <main>
-  <div class="avatar"><img src="fotos/logo.png" alt="Logo Pesqueiro São Rafael" onerror="this.replaceWith('🐟')"></div>
-  <h1>Pesqueiro São Rafael</h1>
-  <div class="arroba">@pesqueirosaorafaell</div>
-  <p class="bio">A melhor pesca esportiva! 🎣<br>Pesca e camping em Guatambu-SC</p>
-  <div class="status"><i></i> Aberto de segunda a segunda</div>
+  <div class="capa"><img src="fotos/capa.jpg" alt="" onerror="this.remove()"></div>
 
-  <div class="redes">
-    <a href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-    </a>
-    <a href="https://wa.me/5549988350770" target="_blank" rel="noopener" aria-label="WhatsApp">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
-    </a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener" aria-label="Localização">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-    </a>
-  </div>
+  <section class="perfil">
+    <div class="avatar"><div><img src="fotos/logo.png" alt="Logo Pesqueiro São Rafael" onerror="this.replaceWith('🐟')"></div></div>
+    <div class="eyebrow">Pesca esportiva · Guatambu-SC</div>
+    <h1>Pesqueiro São Rafael</h1>
+    <div class="prova"><b>19,7 mil</b> seguidores no Instagram</div>
+    <div class="status"><i></i> Aberto de segunda a segunda</div>
+  </section>
 
   <nav class="links">
-    <a class="link destaque" style="animation-delay:.05s" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20para%20pescar%20no%20S%C3%A3o%20Rafael%20%F0%9F%8E%A3" target="_blank" rel="noopener">
-      <span class="ic">🎣<img src="fotos/link-pesca.jpg" alt="" onerror="this.remove()"></span><span>Reservar minha pescaria<small>Resposta rápida no WhatsApp</small></span><b class="seta">›</b>
+    <a class="item wpp" style="animation-delay:.05s" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael%20%F0%9F%8E%A3" target="_blank" rel="noopener">
+      <span class="linha">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></span>
+        <span class="txt"><b>Reservar pelo WhatsApp</b><small>Fale agora com a nossa equipe</small></span>
+        <span class="seta">→</span>
+      </span>
     </a>
-    <a class="link" style="animation-delay:.12s" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20o%20camping%20%E2%9B%BA" target="_blank" rel="noopener">
-      <span class="ic">⛺<img src="fotos/link-camping.jpg" alt="" onerror="this.remove()"></span><span>Reservar camping<small>Durma à beira do lago</small></span><b class="seta">›</b>
+
+    <div class="item" style="animation-delay:.12s">
+      <button class="linha" aria-expanded="false">
+        <span class="ic">🎣<img src="fotos/link-pesca.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Pescar no São Rafael</b><small>Ver valores · todos os dias</small></span>
+        <span class="seta">⌄</span>
+      </button>
+      <div class="painel"><div><div class="conteudo">
+        <div class="preco"><span>Pesca esportiva (dia)</span><b>Consultar</b></div>
+        <div class="preco"><span>Meio período</span><b>Consultar</b></div>
+        <div class="preco"><span>Acompanhante (sem pescar)</span><b>Consultar</b></div>
+        <p class="nota">Pintados, pirararas, tambaquis e muito mais. Consulte as regras de pesque e solte de cada lago.</p>
+        <a class="btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20uma%20pescaria%20%F0%9F%8E%A3" target="_blank" rel="noopener">Quero pescar</a>
+      </div></div></div>
+    </div>
+
+    <div class="item" style="animation-delay:.19s">
+      <button class="linha" aria-expanded="false">
+        <span class="ic">⛺<img src="fotos/link-camping.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Camping</b><small>Durma à beira do lago · ver valores</small></span>
+        <span class="seta">⌄</span>
+      </button>
+      <div class="painel"><div><div class="conteudo">
+        <div class="preco"><span>Diária por pessoa</span><b>Consultar</b></div>
+        <div class="preco"><span>Pesca noturna</span><b>Consultar</b></div>
+        <p class="nota">Traga sua barraca e aproveite a noite pescando sob as estrelas.</p>
+        <a class="btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20o%20camping%20%E2%9B%BA" target="_blank" rel="noopener">Reservar camping</a>
+      </div></div></div>
+    </div>
+
+    <div class="item" style="animation-delay:.26s">
+      <button class="linha" aria-expanded="false">
+        <span class="ic">📋<img src="fotos/link-valores.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Informações e regras</b><small>Antes de vir, saiba que…</small></span>
+        <span class="seta">⌄</span>
+      </button>
+      <div class="painel"><div><div class="conteudo">
+        <div class="preco"><span>Pesca e camping</span><b>Seg a seg</b></div>
+        <div class="preco"><span>Piscinas</span><b>Fechadas</b></div>
+        <div class="preco"><span>Reservas</span><b>WhatsApp</b></div>
+        <p class="nota">Traga seu equipamento. Para peixes grandes, linha reforçada e passaguá ajudam bastante.</p>
+      </div></div></div>
+    </div>
+
+    <a class="item" style="animation-delay:.33s" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">
+      <span class="linha">
+        <span class="ic">📍<img src="fotos/link-mapa.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Como chegar</b><small>Linha Nova União · Guatambu-SC</small></span>
+        <span class="seta">↗</span>
+      </span>
     </a>
-    <a class="link" style="animation-delay:.19s" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20valores%20e%20as%20regras%20do%20pesqueiro" target="_blank" rel="noopener">
-      <span class="ic">💰<img src="fotos/link-valores.jpg" alt="" onerror="this.remove()"></span><span>Valores e regras<small>Tire suas dúvidas</small></span><b class="seta">›</b>
+
+    <a class="item" style="animation-delay:.4s" href="/">
+      <span class="linha">
+        <span class="ic">🌐<img src="fotos/capa.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Conheça o pesqueiro</b><small>Fotos, peixes e informações</small></span>
+        <span class="seta">→</span>
+      </span>
     </a>
-    <a class="link" style="animation-delay:.26s" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">
-      <span class="ic">📍<img src="fotos/link-mapa.jpg" alt="" onerror="this.remove()"></span><span>Como chegar<small>Linha Nova União, Guatambu-SC</small></span><b class="seta">›</b>
-    </a>
-    <a class="link wpp" style="animation-delay:.33s" href="https://wa.me/5549988350770" target="_blank" rel="noopener">
-      <span class="ic">💬<img src="fotos/link-whatsapp.jpg" alt="" onerror="this.remove()"></span><span>Falar no WhatsApp<small>(49) 98835-0770</small></span><b class="seta">›</b>
-    </a>
-    <a class="link" style="animation-delay:.4s" href="/">
-      <span class="ic">🌐<img src="fotos/capa.jpg" alt="" onerror="this.remove()"></span><span>Conheça o pesqueiro<small>Fotos, peixes e informações</small></span><b class="seta">›</b>
+
+    <a class="item" style="animation-delay:.47s" href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener">
+      <span class="linha">
+        <span class="ic">📸<img src="fotos/link-whatsapp.jpg" alt="" onerror="this.remove()"></span>
+        <span class="txt"><b>Instagram</b><small>@pesqueirosaorafaell</small></span>
+        <span class="seta">↗</span>
+      </span>
     </a>
   </nav>
 
-  <div class="avisos">
-    <div class="aviso"><b>🕒 Pesca e camping</b>Segunda a segunda</div>
-    <div class="aviso off"><b>🏊 Piscinas</b>Temporariamente fechadas</div>
+  <div class="chips">
+    <span>🎣 Pesca esportiva</span><span>⛺ Camping</span><span>🐟 Peixes grandes</span>
+    <span>🌳 Natureza</span><span>👨‍👩‍👧 Família</span><span>🏊 Piscinas</span>
   </div>
 
-  <div class="titulo-sec">Troféus da galera 🏆 <a href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener">ver mais ›</a></div>
-  <div class="fotos">
-    <div>🐟<img src="fotos/galeria-1.jpg" alt="" onerror="this.remove()"></div>
-    <div>🎣<img src="fotos/galeria-2.jpg" alt="" onerror="this.remove()"></div>
-    <div>🏞️<img src="fotos/galeria-3.jpg" alt="" onerror="this.remove()"></div>
+  <div class="carrossel">
+    <figure>🐟<img src="fotos/galeria-1.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+    <figure>🎣<img src="fotos/galeria-2.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+    <figure>🏞️<img src="fotos/galeria-3.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+    <figure>⛺<img src="fotos/galeria-4.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+    <figure>🐠<img src="fotos/galeria-5.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
   </div>
 
-  <footer>Pesqueiro São Rafael<br>Linha Nova União · Guatambu - SC · 89817-000</footer>
+  <footer>
+    WhatsApp <a href="https://wa.me/5549988350770" target="_blank" rel="noopener">(49) 98835-0770</a> · Linha Nova União, Guatambu-SC
+  </footer>
 </main>
+
+<script>
+  // sanfonas
+  document.querySelectorAll('.item > button.linha').forEach(b => b.addEventListener('click', () => {
+    const item = b.parentElement, abrir = !item.classList.contains('aberto');
+    document.querySelectorAll('.item.aberto').forEach(i => { i.classList.remove('aberto'); i.querySelector('button').setAttribute('aria-expanded','false'); });
+    if (abrir) { item.classList.add('aberto'); b.setAttribute('aria-expanded','true'); }
+  }));
+
+  // partículas douradas
+  const cv = document.getElementById('particulas'), cx = cv.getContext('2d');
+  let pts = [];
+  function tamanho(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    pts = Array.from({length: Math.round(innerWidth * innerHeight / 22000)}, () => ({
+      x: Math.random() * cv.width, y: Math.random() * cv.height, r: (Math.random() * 1.4 + .4) * devicePixelRatio,
+      v: (Math.random() * .25 + .05) * devicePixelRatio, f: Math.random() * Math.PI * 2 })); }
+  function anima(){ cx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of pts){ p.y -= p.v; p.f += .02; if (p.y < -5) { p.y = cv.height + 5; p.x = Math.random() * cv.width; }
+      cx.globalAlpha = .25 + Math.sin(p.f) * .2; cx.fillStyle = '#e8cf95';
+      cx.beginPath(); cx.arc(p.x + Math.sin(p.f) * 3, p.y, p.r, 0, 7); cx.fill(); }
+    requestAnimationFrame(anima); }
+  addEventListener('resize', tamanho); tamanho();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) anima();
+</script>
 </body>
 </html>
