@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesqueiro São Rafael | Pesca esportiva e camping em Guatambu-SC</title>
+<meta name="description" content="A melhor pesca esportiva de Guatambu-SC. Pesca e camping de segunda a segunda. Faça sua reserva pelo WhatsApp.">
+<meta property="og:title" content="Pesqueiro São Rafael — Guatambu-SC">
+<meta property="og:description" content="Pesca esportiva, camping e lazer em meio à natureza. Reserve pelo WhatsApp.">
+<meta property="og:image" content="fotos/capa.jpg">
+<meta name="theme-color" content="#0b3d2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#0b3d2c; --verde-2:#14684a; --verde-3:#1f8a5f;
+    --ouro:#f2b705; --ouro-2:#ffd34d;
+    --creme:#f7f4ec; --tinta:#10201a; --cinza:#5b6b64;
+    --raio:22px;
+    --wpp:https://wa.me/5549988350770;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  section{padding:88px 0}
+  .tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-3);margin-bottom:12px}
+  .titulo{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:16px}
+  .sub{color:var(--cinza);max-width:620px;font-size:1.05rem}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+  nav.solid{background:rgba(11,61,44,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.15rem}
+  .logo-badge{width:42px;height:42px;border-radius:50%;background:#fff;border:3px solid var(--ouro);display:grid;place-items:center;overflow:hidden}
+  .logo-badge img{width:100%;height:100%;object-fit:cover}
+  .menu{display:flex;gap:28px;color:#e8f2ec;font-weight:500;font-size:.95rem}
+  .menu a:hover{color:var(--ouro-2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ouro{background:var(--ouro);color:var(--verde);box-shadow:0 10px 30px rgba(242,183,5,.35)}
+  .btn-vidro{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+  .btn-sm{padding:10px 18px;font-size:.9rem}
+  @media(max-width:860px){.menu{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;color:#fff;overflow:hidden;
+    background:radial-gradient(120% 80% at 80% 0%,#2a8f66 0%,transparent 60%),linear-gradient(180deg,#0b3d2c 0%,#0e5a40 55%,#0a3325 100%)}
+  .hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,22,.35) 0%,rgba(6,30,22,.2) 40%,rgba(6,30,22,.9) 100%)}
+  .ondas{position:absolute;left:0;right:0;bottom:0;z-index:1;opacity:.5}
+  .hero .wrap{position:relative;z-index:2}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-size:.88rem;margin-bottom:22px;backdrop-filter:blur(6px)}
+  .selo .ponto{width:8px;height:8px;border-radius:50%;background:#3ee08a;box-shadow:0 0 0 4px rgba(62,224,138,.25)}
+  .hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);max-width:900px;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--ouro-2)}
+  .hero p{font-size:clamp(1.05rem,2vw,1.25rem);max-width:560px;opacity:.92;margin-bottom:32px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .numeros{display:flex;flex-wrap:wrap;gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18)}
+  .numeros b{display:block;font-family:"Bricolage Grotesque";font-size:2rem;color:var(--ouro-2)}
+  .numeros span{font-size:.9rem;opacity:.8}
+
+  /* ATALHOS (estilo link da bio) */
+  .atalhos{margin-top:-40px;position:relative;z-index:5;padding:0}
+  .atalhos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .atalho{background:#fff;border-radius:18px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px rgba(11,61,44,.12);transition:.2s;font-weight:600}
+  .atalho:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(11,61,44,.18)}
+  .atalho .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;position:relative;overflow:hidden}
+  .atalho .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .atalho small{display:block;font-weight:400;color:var(--cinza);font-size:.82rem}
+  @media(max-width:860px){.atalhos-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.atalho{padding:14px;gap:10px;font-size:.92rem}.atalho .ic{width:40px;height:40px}}
+
+  /* EXPERIÊNCIAS */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .card{background:#fff;border-radius:var(--raio);overflow:hidden;box-shadow:0 6px 24px rgba(11,61,44,.07);transition:.25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(11,61,44,.14)}
+  .card-img{aspect-ratio:4/3;position:relative;overflow:hidden}
+  .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card-img .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem}
+  .card-body{padding:24px}
+  .card h3{font-size:1.35rem;margin-bottom:8px}
+  .card p{color:var(--cinza);font-size:.96rem}
+  .pill{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:#e7f3ec;color:var(--verde-2)}
+  .pill.off{background:#fdf1d6;color:#8a6400}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+  /* PEIXES */
+  .peixes{background:var(--verde);color:#fff;position:relative;overflow:hidden}
+  .peixes .sub{color:#b9d6c8}
+  .peixes .tag{color:var(--ouro-2)}
+  .peixe-lista{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+  .peixe{padding:14px 22px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-weight:600;transition:.2s}
+  .peixe:hover{background:var(--ouro);color:var(--verde);border-color:var(--ouro)}
+  .peixe span{opacity:.6;font-weight:400;margin-left:6px;font-size:.85rem}
+
+  /* GALERIA */
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:44px}
+  .galeria figure{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1f8a5f,#0b3d2c)}
+  .galeria figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .galeria figure:nth-child(4){grid-row:span 2}
+  .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .galeria figure:hover img{transform:scale(1.06)}
+  .galeria .vazio{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:.85rem;text-align:center;padding:10px}
+  @media(max-width:860px){.galeria{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.galeria figure:nth-child(4){grid-row:span 1}}
+
+  /* INFO + MAPA */
+  .info-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:44px}
+  .info-box{background:#fff;border-radius:var(--raio);padding:32px;box-shadow:0 6px 24px rgba(11,61,44,.07)}
+  .info-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #edf0ee}
+  .info-item:last-child{border:0}
+  .info-item .ic{width:42px;height:42px;border-radius:12px;background:#e7f3ec;display:grid;place-items:center;flex-shrink:0;font-size:1.2rem}
+  .info-item b{display:block}
+  .info-item span{color:var(--cinza);font-size:.95rem}
+  .mapa{border-radius:var(--raio);overflow:hidden;min-height:380px;box-shadow:0 6px 24px rgba(11,61,44,.07)}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0}
+  @media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:44px auto 0}
+  details{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:12px;box-shadow:0 4px 16px rgba(11,61,44,.05)}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--verde-3);transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--cinza);margin-top:12px}
+
+  /* CTA */
+  .cta{padding:0 0 88px}
+  .cta-box{background:linear-gradient(135deg,var(--verde-2),var(--verde));color:#fff;border-radius:32px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+  .cta-box::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--ouro);opacity:.12;top:-200px;right:-120px}
+  .cta-box h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:14px;position:relative}
+  .cta-box p{opacity:.88;margin-bottom:30px;position:relative}
+  .cta-box .btn{position:relative}
+
+  footer{background:#08281d;color:#9fbcae;padding:40px 0;font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  footer a:hover{color:var(--ouro-2)}
+
+  /* WhatsApp flutuante */
+  .wpp-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulso 2.4s infinite}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wpp-float{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">
+      <span class="logo-badge"><img src="fotos/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🐟'}))"></span>
+      São Rafael
+    </a>
+    <div class="menu">
+      <a href="#experiencias">Experiências</a>
+      <a href="#peixes">Peixes</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#como-chegar">Como chegar</a>
+      <a href="#duvidas">Dúvidas</a>
+    </div>
+    <a class="btn btn-ouro btn-sm" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <img class="hero-foto" src="fotos/capa.jpg" alt="Vista aérea dos lagos do Pesqueiro São Rafael" onerror="this.remove()">
+  <svg class="ondas" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#14684a" d="M0 90c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0v90H0z"/>
+  </svg>
+  <div class="wrap">
+    <div class="selo"><span class="ponto"></span> Aberto de segunda a segunda · Guatambu-SC</div>
+    <h1>A melhor <em>pesca esportiva</em> do Oeste catarinense.</h1>
+    <p>Lagos cheios de peixe grande, camping em meio à natureza e um dia inesquecível com a família e os amigos.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+        Reservar pelo WhatsApp
+      </a>
+      <a class="btn btn-vidro" href="#experiencias">Conhecer o pesqueiro</a>
+    </div>
+    <div class="numeros">
+      <div><b>19,7 mil</b><span>seguidores no Instagram</span></div>
+      <div><b>7 dias</b><span>por semana aberto</span></div>
+      <div><b>Pesque & Solte</b><span>peixes de grande porte</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ATALHOS -->
+<section class="atalhos">
+  <div class="wrap atalhos-grid">
+    <a class="atalho" href="https://wa.me/5549988350770" target="_blank" rel="noopener">
+      <span class="ic" style="background:#e3f9ec">💬<img src="fotos/link-whatsapp.jpg" alt="" onerror="this.remove()"></span><span>WhatsApp<small>Reservas e dúvidas</small></span>
+    </a>
+    <a class="atalho" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">
+      <span class="ic" style="background:#e8f0fe">📍<img src="fotos/link-mapa.jpg" alt="" onerror="this.remove()"></span><span>Como chegar<small>Abrir no Maps</small></span>
+    </a>
+    <a class="atalho" href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener">
+      <span class="ic" style="background:#fdeaf3">📸<img src="fotos/link-pesca.jpg" alt="" onerror="this.remove()"></span><span>Instagram<small>@pesqueirosaorafaell</small></span>
+    </a>
+    <a class="atalho" href="#duvidas">
+      <span class="ic" style="background:#fdf1d6">ℹ️<img src="fotos/link-valores.jpg" alt="" onerror="this.remove()"></span><span>Informações<small>Regras e horários</small></span>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIAS -->
+<section id="experiencias">
+  <div class="wrap">
+    <span class="tag reveal">O que você encontra aqui</span>
+    <h2 class="titulo reveal">Um dia inteiro de lazer<br>à beira do lago</h2>
+    <p class="sub reveal">Seja para fisgar o peixe da sua vida ou simplesmente descansar com a família, o São Rafael tem espaço para todos.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-img" style="background:linear-gradient(135deg,#1f8a5f,#0b3d2c)"><span class="emoji">🎣</span><img src="fotos/pesca.jpg" alt="Pescador com peixe" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Pesca esportiva</h3>
+          <p>Lagos bem cuidados com pintados, pirararas, tambaquis e muito mais. Emoção garantida em cada fisgada.</p>
+          <span class="pill">Todos os dias</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-img" style="background:linear-gradient(135deg,#f2b705,#d08b00)"><span class="emoji">⛺</span><img src="fotos/camping.jpg" alt="Área de camping" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Camping</h3>
+          <p>Monte sua barraca e passe a noite pescando sob as estrelas. Estrutura com banheiros e área de convivência.</p>
+          <span class="pill">Todos os dias</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-img" style="background:linear-gradient(135deg,#3aa6d8,#1a6c9a)"><span class="emoji">🏊</span><img src="fotos/piscina.jpg" alt="Piscinas" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Piscinas</h3>
+          <p>Diversão para a criançada e refresco para os adultos nos dias de calor.</p>
+          <span class="pill off">Temporariamente fechadas</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PEIXES -->
+<section class="peixes" id="peixes">
+  <div class="wrap">
+    <span class="tag reveal">Nos nossos lagos</span>
+    <h2 class="titulo reveal">Peixe grande de verdade</h2>
+    <p class="sub reveal">Espécies que nossos clientes fisgam com frequência. Venha bater o seu recorde!</p>
+    <div class="peixe-lista reveal">
+      <span class="peixe">Pintado</span>
+      <span class="peixe">Pirarara</span>
+      <span class="peixe">Tambaqui</span>
+      <span class="peixe">Pacu</span>
+      <span class="peixe">Jundiá</span>
+      <span class="peixe">Carpa</span>
+      <span class="peixe">Tilápia</span>
+      <span class="peixe">Pirarucu <span>(confirmar)</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="wrap">
+    <span class="tag reveal">Galeria</span>
+    <h2 class="titulo reveal">Os troféus dos nossos clientes</h2>
+    <p class="sub reveal">Marque <b>@pesqueirosaorafaell</b> nas suas fotos e apareça por aqui!</p>
+    <div class="galeria reveal">
+      <figure><span class="vazio">fotos/galeria-1.jpg</span><img src="fotos/galeria-1.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-2.jpg</span><img src="fotos/galeria-2.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-3.jpg</span><img src="fotos/galeria-3.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-4.jpg</span><img src="fotos/galeria-4.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-5.jpg</span><img src="fotos/galeria-5.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-6.jpg</span><img src="fotos/galeria-6.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+      <figure><span class="vazio">fotos/galeria-7.jpg</span><img src="fotos/galeria-7.jpg" alt="Foto do pesqueiro" onerror="this.remove()"></figure>
+    </div>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-ouro" href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener">Ver mais no Instagram</a></p>
+  </div>
+</section>
+
+<!-- COMO CHEGAR -->
+<section id="como-chegar" style="background:#eef3ef">
+  <div class="wrap">
+    <span class="tag reveal">Localização</span>
+    <h2 class="titulo reveal">Como chegar</h2>
+    <div class="info-grid">
+      <div class="info-box reveal">
+        <div class="info-item"><span class="ic">📍</span><div><b>Endereço</b><span>Linha Nova União, Guatambu - SC<br>CEP 89817-000</span></div></div>
+        <div class="info-item"><span class="ic">🕒</span><div><b>Funcionamento</b><span>Pesca e camping de segunda a segunda</span></div></div>
+        <div class="info-item"><span class="ic">💬</span><div><b>Reservas e dúvidas</b><span>(49) 98835-0770 — WhatsApp</span></div></div>
+        <div class="info-item"><span class="ic">🚗</span><div><b>Acesso</b><span>Pertinho de Chapecó. Clique abaixo para traçar a rota.</span></div></div>
+        <a class="btn btn-ouro" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+      </div>
+      <div class="mapa reveal">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa do Pesqueiro São Rafael"
+          src="https://maps.google.com/maps?q=Pesqueiro%20S%C3%A3o%20Rafael%20Guatambu%20SC&z=13&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="tag reveal">Dúvidas frequentes</span>
+      <h2 class="titulo reveal">Antes de vir, saiba que…</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Preciso fazer reserva?</summary><p>Recomendamos reservar pelo WhatsApp, principalmente aos fins de semana e feriados, para garantir seu lugar no lago ou no camping.</p></details>
+      <details class="reveal"><summary>Quais os valores?</summary><p>Os valores de pesca e camping são informados pelo WhatsApp. Chame a gente que respondemos rapidinho!</p></details>
+      <details class="reveal"><summary>Posso levar o peixe para casa?</summary><p>Consulte as regras de cada lago com nossa equipe — alguns são de pesque e solte.</p></details>
+      <details class="reveal"><summary>Que equipamento devo trazer?</summary><p>Traga sua vara, molinete/carretilha e iscas. Para peixes grandes, linha reforçada e passaguá ajudam bastante. Dúvidas sobre iscas? Fale conosco.</p></details>
+      <details class="reveal"><summary>Posso levar a família e crianças?</summary><p>Claro! O pesqueiro é um ambiente familiar, com muita natureza e espaço para todos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Bora pescar? 🎣</h2>
+      <p>Garanta seu lugar no Pesqueiro São Rafael. Atendimento rápido pelo WhatsApp.</p>
+      <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener">Fazer minha reserva</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Pesqueiro São Rafael</b> · Linha Nova União, Guatambu - SC</div>
+    <div style="display:flex;gap:20px">
+      <a href="https://instagram.com/pesqueirosaorafaell" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5549988350770" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wpp-float" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
