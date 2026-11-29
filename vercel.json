@@ -1,0 +1,9 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/bio/", "destination": "/pesqueiro-bio/index.html" },
+    { "source": "/bio/:path*", "destination": "/pesqueiro-bio/:path*" },
+    { "source": "/", "destination": "/pesqueiro-sao-rafael/index.html" },
+    { "source": "/fotos/:path*", "destination": "/pesqueiro-sao-rafael/fotos/:path*" }
+  ]
+}
