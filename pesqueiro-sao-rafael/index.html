@@ -260,6 +260,21 @@
   .card-img:has(.tenda){background:radial-gradient(80% 70% at 50% 35%,#24563e 0%,#10261b 75%)}
   .tabela h3 .ic{width:52px;height:52px;border-radius:14px;border-color:rgba(217,184,120,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
+  /* valores: cartões com a mesma altura e botões alinhados embaixo */
+  .tabela{display:flex;flex-direction:column}
+  .tabela>.btn{margin-top:auto}
+  .tabela>*:nth-last-child(2){margin-bottom:22px}
+
+  /* atalhos: texto nunca quebra feio */
+  .atalho>span:last-child{min-width:0}
+  .atalho small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:600px){
+    .atalhos-grid{gap:10px}
+    .atalho{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;font-size:.95rem}
+    .atalho>span:last-child{width:100%}
+    .atalho .ic{width:46px;height:46px}
+  }
+
   @media(prefers-reduced-motion:reduce){.hero .wrap>*{opacity:1!important;filter:none!important;transform:none!important}.reveal{filter:none}}
 </style>
 </head>
