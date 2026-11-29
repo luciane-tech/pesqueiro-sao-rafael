@@ -99,10 +99,62 @@
   footer a{color:var(--ouro)}
 
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.item{opacity:1;transform:none}}
+
+  /* ===== Efeitos premium ===== */
+  .grao{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* capa com zoom lento */
+  .capa img{animation:kenburns 20s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.2) translate(-2%,-1%)}}
+
+  /* aro dourado girando com brilho */
+  .avatar{position:relative;background:none;animation:auraOuro 3.2s ease-in-out infinite}
+  .avatar::before{content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--ouro-2),var(--ouro),#8c6d34,var(--ouro),#fff6dc,var(--ouro-2));animation:gira 6s linear infinite}
+  .avatar div{position:relative}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes auraOuro{50%{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 34px rgba(217,184,120,.45)}}
+
+  /* entrada do perfil com desfoque */
+  .perfil>*{opacity:0;filter:blur(10px);transform:translateY(16px);animation:surge .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .perfil>*:nth-child(2){animation-delay:.1s}.perfil>*:nth-child(3){animation-delay:.18s}
+  .perfil>*:nth-child(4){animation-delay:.26s}.perfil>*:nth-child(5){animation-delay:.34s}
+  @keyframes surge{to{opacity:1;filter:none;transform:none}}
+
+  /* título com reflexo dourado */
+  .perfil h1{background:linear-gradient(110deg,#fff 0%,#fff 38%,var(--ouro-2) 50%,#fff 62%,#fff 100%);background-size:260% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:surge .9s .18s cubic-bezier(.2,.7,.2,1) forwards,reflexo 6s 1.2s linear infinite}
+  @keyframes reflexo{from{background-position:130% 0}to{background-position:-130% 0}}
+
+  /* luz que segue o dedo/mouse e onda ao tocar */
+  .item{position:relative;overflow:hidden;isolation:isolate}
+  .item:not(.wpp)::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(217,184,120,.16),transparent 65%)}
+  .item:not(.wpp):hover::before{opacity:1}
+  .onda{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;pointer-events:none;
+    background:rgba(241,220,174,.35);transform:scale(0);animation:onda .65s ease-out forwards}
+  @keyframes onda{to{transform:scale(5);opacity:0}}
+  .btn-ouro{position:relative;overflow:hidden}
+  .btn-ouro::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:reflexoBtn 3s infinite}
+  @keyframes reflexoBtn{0%{left:-70%}55%,100%{left:130%}}
+
+  /* fotos ampliadas */
+  .carrossel figure{cursor:zoom-in;transition:transform .3s}
+  .carrossel figure:active{transform:scale(.97)}
+  .lightbox{position:fixed;inset:0;z-index:150;background:rgba(5,10,8,.9);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s}
+  .lightbox.on{opacity:1;visibility:visible}
+  .lightbox img{width:min(90vw,460px);max-height:84vh;object-fit:contain;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.9);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .lightbox.on img{transform:none}
+
+  @media(prefers-reduced-motion:reduce){.perfil>*,h1{opacity:1!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="particulas" aria-hidden="true"></canvas>
+<div class="grao" aria-hidden="true"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
 
 <main>
   <div class="capa"><img src="fotos/capa.jpg" alt="" onerror="this.remove()"></div>
@@ -232,6 +284,34 @@
     requestAnimationFrame(anima); }
   addEventListener('resize', tamanho); tamanho();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) anima();
+
+  /* ===== Efeitos premium ===== */
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // luz que segue o dedo/mouse + onda ao tocar
+  document.querySelectorAll('.item').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    el.querySelector('.linha').addEventListener('pointerdown', e => { if (calmo) return;
+      const r = el.getBoundingClientRect(), o = document.createElement('span'); o.className = 'onda';
+      o.style.left = (e.clientX - r.left) + 'px'; o.style.top = (e.clientY - r.top) + 'px';
+      el.appendChild(o); setTimeout(() => o.remove(), 700); });
+  });
+
+  // fotos ampliadas
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.carrossel figure').forEach(f => f.addEventListener('click', () => {
+    const img = f.querySelector('img'); if (!img) return;
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+
+  // carrossel passando sozinho (pausa quando a pessoa mexe)
+  const car = document.querySelector('.carrossel'); let pausa = 0;
+  ['pointerdown','touchstart','wheel'].forEach(ev => car.addEventListener(ev, () => pausa = Date.now(), {passive:true}));
+  if (!calmo) setInterval(() => { if (Date.now() - pausa < 6000 || lb.classList.contains('on')) return;
+    const passo = car.querySelector('figure').offsetWidth + 10;
+    if (car.scrollLeft + car.clientWidth >= car.scrollWidth - 5) car.scrollTo({left:0, behavior:'smooth'});
+    else car.scrollBy({left:passo, behavior:'smooth'}); }, 3200);
 </script>
 </body>
 </html>
