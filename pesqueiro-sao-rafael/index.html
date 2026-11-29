@@ -241,6 +241,20 @@
   .ic.ouro svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .info-item:hover .ic.ouro{box-shadow:0 0 18px rgba(217,184,120,.3)}
   .tabela h3{gap:14px}
+
+  /* regras */
+  .regras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+  .regra{border-radius:20px;padding:26px;background:var(--card);border:1px solid var(--borda)}
+  .regra h3{font-family:var(--serif);font-size:1.55rem;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .regra ul{list-style:none}
+  .regra li{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--borda);font-size:.92rem;color:#c9d4ce;line-height:1.45}
+  .regra li::before{content:"✕";flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:700;
+    color:#f0a58a;background:rgba(240,165,138,.12);border:1px solid rgba(240,165,138,.3);margin-top:1px}
+  .regra li.ok::before{content:"✓";color:#7ee2a5;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)}
+  .regra li.info::before{content:"i";font-style:italic;font-family:var(--serif);font-size:.8rem;color:var(--ouro-2);background:rgba(217,184,120,.12);border-color:rgba(217,184,120,.3)}
+  .multa{margin:26px auto 0;max-width:620px;text-align:center;padding:14px 20px;border-radius:14px;font-size:.92rem;color:var(--ouro-2);
+    background:rgba(217,184,120,.07);border:1px solid rgba(217,184,120,.3)}
+  @media(max-width:880px){.regras-grid{grid-template-columns:1fr}}
   .card-img .tenda{width:110px;height:110px;fill:none;stroke:var(--ouro-2);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;
     filter:drop-shadow(0 0 22px rgba(217,184,120,.45));position:relative;z-index:1;animation:respira 4s ease-in-out infinite}
   .card-img:has(.tenda){background:radial-gradient(80% 70% at 50% 35%,#24563e 0%,#10261b 75%)}
@@ -267,6 +281,7 @@
       <a href="#valores">Valores</a>
       <a href="#galeria">Galeria</a>
       <a href="#como-chegar">Como chegar</a>
+      <a href="#regras">Regras</a>
       <a href="#duvidas">Dúvidas</a>
     </div>
     <a class="btn btn-ouro btn-sm" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva%20no%20Pesqueiro%20S%C3%A3o%20Rafael" target="_blank" rel="noopener">Reservar</a>
@@ -292,7 +307,7 @@
     <div class="numeros">
       <div><b data-conta="19.7" data-dec="1" data-suf=" mil">19,7 mil</b><span>seguidores no Instagram</span></div>
       <div><b data-conta="7" data-dec="0" data-suf=" dias">7 dias</b><span>por semana aberto</span></div>
-      <div><b>Peixes</b><span>de grande porte</span></div>
+      <div><b>Dia &amp; noite</b><span>pesca diurna e noturna</span></div>
     </div>
   </div>
 </header>
@@ -351,9 +366,9 @@
     <div class="tabela reveal">
       <h3><span class="ic"><img src="fotos/link-pesca.jpg" alt=""></span>Pesca esportiva</h3>
       <p class="desc">Todos os dias · traga seu equipamento</p>
-      <div class="preco"><span>Dia inteiro</span><b>Consultar</b></div>
-      <div class="preco"><span>Meio período</span><b>Consultar</b></div>
-      <div class="preco"><span>Acompanhante (sem pescar)</span><b>Consultar</b></div>
+      <div class="preco"><span>Diária de pesca · 07:30 às 22:00</span><b>Consultar</b></div>
+      <div class="preco"><span>Pesca noturna · 22:00 às 06:30</span><b>Consultar</b></div>
+      <p class="desc" style="margin:12px 0 0">Independente do horário de chegada, é cobrado o valor inteiro da diária.</p>
       <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20saber%20os%20valores%20da%20pesca%20%F0%9F%8E%A3" target="_blank" rel="noopener">Quero pescar</a>
     </div>
     <div class="tabela reveal">
@@ -361,11 +376,54 @@
       <p class="desc">Todos os dias · em meio à natureza</p>
       <div class="preco"><span>Cabana (diária)</span><b>Consultar</b></div>
       <div class="preco"><span>Camping por pessoa</span><b>Consultar</b></div>
-      <div class="preco"><span>Pesca noturna</span><b>Consultar</b></div>
+      <div class="preco"><span>Pets</span><b>Bem-vindos</b></div>
       <div class="preco"><span>Piscinas</span><b>Fechadas</b></div>
       <a class="btn btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20a%20cabana%20ou%20o%20camping%20no%20S%C3%A3o%20Rafael.%20Quais%20datas%20est%C3%A3o%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Reservar cabana ou camping</a>
     </div>
   </div>
+</section>
+
+<section id="regras">
+  <div class="wrap centro">
+    <span class="eyebrow reveal">Regras do pesqueiro</span>
+    <h2 class="titulo reveal">Para todo mundo <em>aproveitar bem</em></h2>
+    <p class="sub reveal">Cuidamos dos peixes, da natureza e do seu descanso. Leia antes de vir.</p>
+  </div>
+  <div class="wrap regras-grid">
+    <div class="regra reveal">
+      <h3><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M3 12c3-5 7-7 11-7 3 0 6 2 8 7-2 5-5 7-8 7-4 0-8-2-11-7z"/><path d="M3 12 1 8v8z"/><circle cx="17" cy="11" r=".6"/></svg></span>Pesca</h3>
+      <ul>
+        <li class="ok">Diária de pesca das 07:30 às 22:00</li>
+        <li class="ok">Pesca noturna das 22:00 às 06:30</li>
+        <li class="ok">Diária cobrada inteira, independente do horário de chegada</li>
+        <li>Proibido linha multi e anzol com fisga</li>
+        <li>Proibido tirar foto de pé com o peixe</li>
+        <li>Proibido segurar o peixe pela guelra</li>
+      </ul>
+    </div>
+    <div class="regra reveal">
+      <h3><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16"/><path d="M8.5 20 12 13.5l3.5 6.5"/><path d="M1.5 20h21"/></svg></span>Cabana e camping</h3>
+      <ul>
+        <li class="ok">Aumigos são bem-vindos, sempre na coleira</li>
+        <li>Proibido som alto até as 22:00; depois disso, nenhum tipo de som</li>
+        <li>Proibido deixar fezes do pet no chão: cada dono recolhe</li>
+        <li>Proibido jogar lixo fora dos lixeiros</li>
+        <li class="info">O pesqueiro não se responsabiliza por objetos perdidos, furtados ou esquecidos</li>
+      </ul>
+    </div>
+    <div class="regra reveal">
+      <h3><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M2 17c2 0 2 1.5 4 1.5S8 17 10 17s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M2 21c2 0 2 1.5 4 1.5S8 21 10 21s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M8 14V5a2 2 0 0 1 4 0M14 14V5a2 2 0 0 1 4 0M8 8h6M8 11.5h6"/></svg></span>Piscinas</h3>
+      <ul>
+        <li class="ok">Entrada apenas com roupa de banho</li>
+        <li>Proibida a entrada com comida ou bebida</li>
+        <li>Proibida a entrada de animais na área das piscinas</li>
+        <li>Crianças pequenas só com acompanhante</li>
+        <li>Proibido cigarro, narguilé e similares</li>
+        <li class="info">Siga as regras de segurança da área das piscinas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="multa reveal">⚠ Ao descumprir as regras, o cliente está sujeito a multa.</p></div>
 </section>
 
 <section id="peixes">
@@ -408,7 +466,7 @@
   <div class="wrap info-grid">
     <div class="info-box reveal">
       <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Endereço</b><span>Linha Nova União, Guatambu - SC · CEP 89817-000</span></div></div>
-      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><div><b>Funcionamento</b><span>Pesca e camping de segunda a segunda</span></div></div>
+      <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><div><b>Funcionamento</b><span>Todos os dias · pesca diurna 07:30 às 22:00 · noturna 22:00 às 06:30</span></div></div>
       <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span><div><b>Reservas e dúvidas</b><span>(49) 98835-0770 — WhatsApp</span></div></div>
       <div class="info-item"><span class="ic ouro"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg></span><div><b>Acesso</b><span>Pertinho de Chapecó. Toque abaixo para traçar a rota.</span></div></div>
       <a class="btn btn-ouro" style="margin-top:14px;width:100%;justify-content:center" href="https://www.google.com/maps/search/?api=1&query=Pesqueiro+S%C3%A3o+Rafael+Guatambu+SC" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
@@ -429,8 +487,10 @@
     <details class="reveal"><summary>Preciso fazer reserva?</summary><p>Recomendamos reservar pelo WhatsApp, principalmente aos fins de semana e feriados, para garantir seu lugar no lago ou no camping.</p></details>
     <details class="reveal"><summary>Quais os valores?</summary><p>Os valores de pesca e camping são informados pelo WhatsApp. Chame a gente que respondemos rapidinho!</p></details>
     <details class="reveal"><summary>Posso levar o peixe para casa?</summary><p>Consulte as regras de cada lago com nossa equipe — alguns são de pesque e solte.</p></details>
-    <details class="reveal"><summary>Que equipamento devo trazer?</summary><p>Traga sua vara, molinete/carretilha e iscas. Para peixes grandes, linha reforçada e passaguá ajudam bastante.</p></details>
-    <details class="reveal"><summary>Posso levar a família e crianças?</summary><p>Claro! O pesqueiro é um ambiente familiar, com muita natureza e espaço para todos.</p></details>
+    <details class="reveal"><summary>Que equipamento devo trazer?</summary><p>Traga sua vara, molinete/carretilha e iscas. Atenção: é proibido usar linha multi e anzol com fisga.</p></details>
+    <details class="reveal"><summary>Se eu chegar mais tarde, pago menos?</summary><p>Não. Independente do horário de chegada, é cobrado o valor inteiro da diária. A diária de pesca vai das 07:30 às 22:00 e a pesca noturna das 22:00 às 06:30.</p></details>
+    <details class="reveal"><summary>Posso levar meu cachorro?</summary><p>Pode! Os aumigos são bem-vindos, sempre na coleira. Cada dono recolhe as fezes do seu pet, e os animais não podem entrar na área das piscinas.</p></details>
+    <details class="reveal"><summary>Posso levar a família e crianças?</summary><p>Claro! O pesqueiro é um ambiente familiar, com muita natureza e espaço para todos. Nas piscinas, crianças pequenas só com acompanhante.</p></details>
   </div>
 </section>
 
@@ -506,7 +566,7 @@
     barra.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, {passive:true});
 
   // luz que segue o mouse
-  document.querySelectorAll('.card,.tabela,.atalho,.info-box,details,.cta-box').forEach(el => {
+  document.querySelectorAll('.card,.tabela,.atalho,.info-box,details,.cta-box,.regra').forEach(el => {
     el.classList.add('luz');
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });

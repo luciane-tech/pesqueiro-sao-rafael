@@ -90,6 +90,10 @@
   .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:22px 18px 0}
   .ic.ouro{background:linear-gradient(145deg,rgba(217,184,120,.2),rgba(217,184,120,.05));border-color:rgba(217,184,120,.4);color:var(--ouro-2)}
   .ic.ouro svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .regras{list-style:none;margin-top:6px}
+  .regras li{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--borda);font-size:.8rem;color:#c9d4ce;line-height:1.4}
+  .regras li::before{content:"✕";flex-shrink:0;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:.55rem;font-weight:700;
+    color:#f0a58a;background:rgba(240,165,138,.12);border:1px solid rgba(240,165,138,.3)}
   .chips span::before{content:"✦";color:var(--ouro);margin-right:6px;font-size:.7rem}
   .chips span{padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:600;background:var(--card);border:1px solid var(--borda)}
 
@@ -184,14 +188,13 @@
     <div class="item" style="animation-delay:.12s">
       <button class="linha" aria-expanded="false">
         <span class="ic">🎣<img src="fotos/link-pesca.jpg" alt="" onerror="this.remove()"></span>
-        <span class="txt"><b>Pescar no São Rafael</b><small>Ver valores · todos os dias</small></span>
+        <span class="txt"><b>Pescar no São Rafael</b><small>Diurna e noturna · ver valores</small></span>
         <span class="seta">⌄</span>
       </button>
       <div class="painel"><div><div class="conteudo">
-        <div class="preco"><span>Pesca esportiva (dia)</span><b>Consultar</b></div>
-        <div class="preco"><span>Meio período</span><b>Consultar</b></div>
-        <div class="preco"><span>Acompanhante (sem pescar)</span><b>Consultar</b></div>
-        <p class="nota">Pintados, pirararas, tambaquis e muito mais. Consulte as regras de pesque e solte de cada lago.</p>
+        <div class="preco"><span>Diária · 07:30 às 22:00</span><b>Consultar</b></div>
+        <div class="preco"><span>Noturna · 22:00 às 06:30</span><b>Consultar</b></div>
+        <p class="nota">Independente do horário de chegada, é cobrado o valor inteiro da diária. Pintados, pirararas, tambaquis e muito mais!</p>
         <a class="btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20uma%20pescaria%20%F0%9F%8E%A3" target="_blank" rel="noopener">Quero pescar</a>
       </div></div></div>
     </div>
@@ -205,7 +208,7 @@
       <div class="painel"><div><div class="conteudo">
         <div class="preco"><span>Cabana (diária)</span><b>Consultar</b></div>
         <div class="preco"><span>Camping por pessoa</span><b>Consultar</b></div>
-        <div class="preco"><span>Pesca noturna</span><b>Consultar</b></div>
+        <div class="preco"><span>Pets na coleira</span><b>Bem-vindos</b></div>
         <p class="nota">Durma na cabana em meio às árvores ou traga sua barraca e aproveite a noite pescando sob as estrelas.</p>
         <a class="btn-ouro" href="https://wa.me/5549988350770?text=Ol%C3%A1!%20Quero%20reservar%20a%20cabana%20ou%20o%20camping%20no%20S%C3%A3o%20Rafael.%20Quais%20datas%20est%C3%A3o%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Reservar cabana ou camping</a>
       </div></div></div>
@@ -218,10 +221,18 @@
         <span class="seta">⌄</span>
       </button>
       <div class="painel"><div><div class="conteudo">
-        <div class="preco"><span>Pesca e camping</span><b>Seg a seg</b></div>
+        <div class="preco"><span>Pesca diurna</span><b>07:30 às 22:00</b></div>
+        <div class="preco"><span>Pesca noturna</span><b>22:00 às 06:30</b></div>
         <div class="preco"><span>Piscinas</span><b>Fechadas</b></div>
-        <div class="preco"><span>Reservas</span><b>WhatsApp</b></div>
-        <p class="nota">Traga seu equipamento. Para peixes grandes, linha reforçada e passaguá ajudam bastante.</p>
+        <ul class="regras">
+          <li>Proibido linha multi e anzol com fisga</li>
+          <li>Proibido tirar foto de pé com o peixe ou segurá-lo pela guelra</li>
+          <li>Camping: silêncio total após as 22:00</li>
+          <li>Pets só na coleira, e o dono recolhe as fezes</li>
+          <li>Lixo sempre nos lixeiros</li>
+        </ul>
+        <p class="nota">Ao descumprir as regras, o cliente está sujeito a multa.</p>
+        <a class="btn-ouro" href="/#regras">Ver todas as regras</a>
       </div></div></div>
     </div>
 
@@ -252,7 +263,7 @@
 
   <div class="chips">
     <span>Pesca esportiva</span><span>Camping</span><span>Peixes grandes</span>
-    <span>Natureza</span><span>Família</span><span>Piscinas</span>
+    <span>Pesca noturna</span><span>Pet friendly</span><span>Natureza</span><span>Família</span>
   </div>
 
   <div class="carrossel">
